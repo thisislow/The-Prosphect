@@ -294,7 +294,9 @@ h1 {
   margin: 0 auto 10px;
 }
 
-
+.video-canvas {
+  background: #000;
+}
 
 p {
   text-align: left;

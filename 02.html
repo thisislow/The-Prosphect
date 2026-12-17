@@ -59,7 +59,10 @@
         <div class="pgfrme">
           <div class="pgcntent">
             <div class="mediawrapper">
-              <img class="panel" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9Z_30b1EDnsijRoB-4BghdfU0iwGceIB179pAsBgRrA&s=10" alt="distant planetary system, most planets more interesting than the focused">
+              <canvas class="panel video-canvas" id="panel-canvas" width="640" height="360" role="img" aria-label="Video display"></canvas>
+              <video id="panel-video" autoplay muted playsinline preload="auto" hidden>
+                <source src="assets/panels/002.mp4" type="video/mp4">
+              </video>
             </div>
             <p class="centtext"> Some are famous for architectual pursuits. Others for cuisine, scientific achievements, or plainly their remarkably successful tourism industries.</p>
             <p class="centtext"> Some are famous simply because they have the good fortune of being situated where some people actually want to go. </p>           

@@ -60,3 +60,54 @@ if (document.readyState === "loading") {
 } else {
     saveSlot();
 }
+
+const videoCanvas = document.querySelector("#panel-canvas");
+const canvasVideo = document.querySelector("#panel-video");
+
+if (
+    videoCanvas instanceof HTMLCanvasElement &&
+    canvasVideo instanceof HTMLVideoElement
+) {
+    const context = videoCanvas.getContext("2d");
+
+    if (!context) {
+        console.error("Canvas playback is unavailable.");
+    } else {
+        let animationFrame = null;
+
+        function renderVideoFrame() {
+            animationFrame = null;
+
+            if (canvasVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+                if (
+                    videoCanvas.width !== canvasVideo.videoWidth ||
+                    videoCanvas.height !== canvasVideo.videoHeight
+                ) {
+                    videoCanvas.width = canvasVideo.videoWidth;
+                    videoCanvas.height = canvasVideo.videoHeight;
+                }
+
+                context.drawImage(canvasVideo, 0, 0, videoCanvas.width, videoCanvas.height);
+            }
+
+            if (!canvasVideo.paused && !canvasVideo.ended) {
+                animationFrame = requestAnimationFrame(renderVideoFrame);
+            }
+        }
+
+        function requestVideoFrame() {
+            if (animationFrame === null) {
+                animationFrame = requestAnimationFrame(renderVideoFrame);
+            }
+        }
+
+        canvasVideo.addEventListener("loadeddata", requestVideoFrame);
+        canvasVideo.addEventListener("error", () => {
+            console.error("Canvas video failed to load.");
+        });
+        canvasVideo.addEventListener("play", requestVideoFrame);
+        canvasVideo.play().catch((error) => {
+            console.error("Canvas video playback failed:", error);
+        });
+    }
+}
